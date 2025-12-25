@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Save Recipient Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef6ff;
+            text-align: center;
+        }
+        input {
+            width: 220px;
+            padding: 8px;
+            margin: 6px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Blood Recipient Details</h2>
+
+<form id="recipientForm">
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <input type="text" id="city" placeholder="City"><br>
+    <input type="text" id="locality" placeholder="Locality"><br>
+    <input type="text" id="blood" placeholder="Blood Group"><br><br>
+
+    <button type="submit">Save Details</button>
+</form>
+
+<script>
+document.getElementById("recipientForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const recipient = {
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        city: city.value.trim(),
+        locality: locality.value.trim(),
+        bloodGroup: blood.value.trim()
+    };
+
+    // validation
+    for (let key in recipient) {
+        if (recipient[key] === "") {
+            alert("Please fill all fields");
+            return;
+        }
+    }
+
+    // save data
+    localStorage.setItem("recipientData", JSON.stringify(recipient));
+    localStorage.setItem("formSubmitted", "true");
+
+    alert("Recipient details saved successfully");
+
+    // go to donor search page
+    window.location.href = "donors.html";
+});
+</script>
+
+</body>
+</html>

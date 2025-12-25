@@ -1,0 +1,42 @@
+h1{
+    text-align: center;
+    color: rgb(255, 0, 0);
+    font-size: 50px;
+    text-transform: uppercase;
+}
+a{
+    text-decoration: none;
+}
+button{
+    background-color: rgb(255, 255, 0);
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+div{
+    left: 0px;
+    bottom:0px;
+}
+button:hover{
+    background-color: rgb(255, 0, 0);
+    font-size: 14px;
+}
+.box-link {
+  display: inline-block;          /* makes box possible */
+  padding: 15px 30px;
+  margin: 10px;
+  border: 2px solid #e63946;       /* box border */
+  border-radius: 8px;
+  text-decoration: none;          /* remove underline */
+  color: #e63946;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.box-link:hover {
+  background-color: #e63946;
+  color: white;
+}

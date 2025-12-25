@@ -1,0 +1,156 @@
+<index class="html"></index>
+<!DOCTYPE html>
+<!--this is my first html code-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>First Page</title>
+    <link rel="stylesheet" href="style.CSS">
+</head>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyC7_69Q5LARXBjzUgtKDm8VZ1h0XxX9EZw",
+  authDomain: "blood-donation-aef1e.firebaseapp.com",
+  projectId: "blood-donation-aef1e",
+  storageBucket: "blood-donation-aef1e.firebasestorage.app",
+  messagingSenderId: "79923892794",
+  appId: "1:79923892794:web:36487077c3e5b193ac5b03",
+  measurementId: "G-LS0LJ581BK"};
+  const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("recipientForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    await addDoc(collection(db, "recipients"), {
+        name: name.value,
+        phone: phone.value,
+        city: city.value,
+        locality: locality.value,
+        bloodGroup: blood.value,
+        time: new Date()
+    });
+
+    alert("Recipient data saved to Google Cloud");
+});
+</script>
+<script type="module" src="script.js"></script>
+<script>
+function getUserLocation() {
+  const locationText = document.getElementById("locationText");
+  const map = document.getElementById("map");
+
+  if (!navigator.geolocation) {
+    locationText.innerText = "Geolocation is not supported by your browser.";
+    return;
+  }
+
+  locationText.innerText = "Fetching your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      locationText.innerHTML =
+        `Your Location:<br>Latitude: ${lat}<br>Longitude: ${lon}`;
+
+      map.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+      map.style.display = "block";
+    },
+    () => {
+      locationText.innerText = "Please allow location access.";
+    }
+  );
+}
+</script>
+<body>
+<h1 style="color:rgb(245, 20, 20);">BLOOD DONATION</h1>
+<h2>Donation of Blood is a noble act that helps save lives.</h2>
+<img src="https://www.sriramakrishnahospital.com/wp-content/uploads/2021/06/Blood-Donation-1.jpg" alt="Blood Donation" height="180"/>
+<h2>If you want to donate blood , please fill this google form.</h2>
+<p> After filling your form, the one who need blood in emergency can contact you.</p>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSeTf4r1PvyHtj91MwmI6a5zjav8wrTbHFNEq2dnZifnn5pb8Q/viewform?usp=publish-editor">Form Link</a>
+<h3 style="color: red;">You will get blood group,you need.</h3>
+<body style="background-color: powderblue;">
+    <h3 style="background-color:rgb(71, 188, 235);">Fill the questions below.</h3>
+    <form id="donorForm">
+  <input type="text" id="name" placeholder="Name" required>
+  <input type="text" id="blood" placeholder="Blood Group" required>
+  <input type="text" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="city" placeholder="City" required>
+  <button type="submit">Submit</button>
+</form>
+    <a href="donor.html"
+    class="box-link">Click here to search for Blood Donors</a>
+    <h2>Know about Blood Donation</h2>
+    <p>In this link you can know about blood Donation in different blood groups.</p>
+    <a href="https://share.google/Qb233enZFzBM5iBs2">Google</a>
+  <h3>🩸 Nearby Blood Banks</h3>
+
+  <button class="maps-btn" onclick="openBloodBanks()">
+📍 Click here for nearby blood banks
+</button>
+<script>
+function openBloodBanks() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function(position) {
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+
+        let mapUrl =
+          "https://www.google.com/maps/search/blood+banks/@" +
+          lat + "," + lon + ",14z";
+
+        window.open(mapUrl, "_blank");
+      },
+      function() {
+        alert("Please allow location access to find nearby blood banks.");
+      }
+    );
+  } else {
+    alert("Geolocation not supported in this browser.");
+  }
+}
+</script>
+      <p>You can go there if donor is not available.</p>
+      <br>
+      <br>
+      <h2>📍 If you don't know current location please click on the button below.</h2>
+       <section style="text-align:center; margin:30px;">
+  <h3>📍 Find Your Current Location</h3>
+
+  <button onclick="getUserLocation()" style="
+    padding:15px 30px;
+    background:#d32f2f;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:15px;
+    cursor:pointer;">
+    Get My Location
+  </button>
+
+  <p id="locationText"></p>
+
+  <iframe
+    id="map"
+    width="1000%"
+    height="350"
+    style="border:0; display:none; margin-top:15px;"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+</section>
+<div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?20240117202436" alt="Indian Flag" height="180"/>
+        <p><b>Thank you for visiting our website.</b></p>
+        
+</body>
+</html>

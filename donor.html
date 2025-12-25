@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        th {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Search Blood Donors</h1>
+
+<input type="text" id="city" placeholder="Enter City (e.g. Patna)">
+<input type="text" id="bloodGroup" placeholder="Enter Blood Group (e.g. B+)">
+<br><br>
+<button onclick="searchDonor()">Search</button>
+
+<br><br>
+<table id="donorTable" style="display:none;">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Locality</th>
+            <th>Blood Group</th>
+        </tr>
+    <tr>
+        <td>Rohit Kumar</td>
+        <td>6204210118</td>
+        <td>Patna</td>
+        <td>Indrapuri</td>
+        <td>B+</td>
+    </tr>
+     
+</table>
+
+<script>
+    function searchDonor() {
+        let city = document.getElementById("city").value.toLowerCase();
+        let bloodGroup = document.getElementById("bloodGroup").value.toLowerCase();
+
+        if(city === "patna" && bloodGroup === "b+") {
+            document.getElementById("donorTable").style.display = "table";
+        } else {
+            alert("No donor found for this search");
+        }
+    }
+</script>
+
+
+</body>
+</html>
